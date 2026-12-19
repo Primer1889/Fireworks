@@ -115,3 +115,143 @@ export function wavePoints(count) {
   }
   return pts;
 }
+
+export function crescentPoints(count) {
+  const pts = [];
+  for (let i = 0; i < count; i += 1) {
+    const t = i / Math.max(1, count - 1);
+    const a = -Math.PI * 0.72 + t * Math.PI * 1.44;
+    const outer = i % 2 === 0;
+    const r = outer ? 1 : 0.62;
+    const x = Math.cos(a) * r + (outer ? 0 : 0.28);
+    pts.push([x, Math.sin(a) * r]);
+  }
+  return pts;
+}
+
+export function lanternPoints(count) {
+  const pts = [];
+  for (let i = 0; i < count; i += 1) {
+    const t = i / count;
+    if (t < 0.18) {
+      const u = t / 0.18;
+      pts.push([(u - 0.5) * 0.7, 0.92]);
+    } else if (t < 0.82) {
+      const a = ((t - 0.18) / 0.64) * Math.PI * 2;
+      const belly = 0.72 + Math.sin(a) * 0.08;
+      pts.push([Math.cos(a) * belly, Math.sin(a) * 0.78]);
+    } else {
+      const u = (t - 0.82) / 0.18;
+      pts.push([(u - 0.5) * 0.55, -0.92]);
+    }
+  }
+  return pts;
+}
+
+export function bowtiePoints(count) {
+  const pts = [];
+  for (let i = 0; i < count; i += 1) {
+    const side = i < count / 2 ? -1 : 1;
+    const t = ((i % Math.ceil(count / 2)) / Math.ceil(count / 2)) * Math.PI * 2;
+    const r = 0.42 + Math.cos(t) * 0.18;
+    pts.push([side * (0.38 + Math.cos(t) * r), Math.sin(t) * 0.72]);
+  }
+  return pts;
+}
+
+function outline(count, pointAt) {
+  const pts = [];
+  for (let i = 0; i < count; i += 1) pts.push(pointAt(i / count, i));
+  return pts;
+}
+
+export function plumPoints(count) {
+  return outline(count, (t) => {
+    const a = t * Math.PI * 2;
+    const r = 0.42 + 0.38 * Math.abs(Math.cos(2.5 * a));
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  });
+}
+
+export function maplePoints(count) {
+  return outline(count, (t) => {
+    const a = t * Math.PI * 2 - Math.PI / 2;
+    const r = 0.38 + 0.34 * Math.cos(5 * a) + 0.12 * Math.cos(10 * a);
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  });
+}
+
+export function fishShapePoints(count) {
+  return outline(count, (t) => {
+    const a = t * Math.PI * 2;
+    const x = Math.cos(a) * 0.95;
+    const y = Math.sin(a) * 0.42 * (0.55 + 0.45 * Math.cos(a));
+    if (t > 0.42 && t < 0.58) return [-0.95 - (t - 0.42) * 1.4, (t - 0.5) * 2.2];
+    return [x, y];
+  });
+}
+
+export function cloudPoints(count) {
+  return outline(count, (t) => {
+    const a = t * Math.PI * 2;
+    const r = 0.55 + 0.18 * Math.sin(3 * a) + 0.1 * Math.sin(5 * a);
+    return [Math.cos(a) * r * 1.25, Math.sin(a) * r * 0.72];
+  });
+}
+
+export function yuanbaoPoints(count) {
+  return outline(count, (t) => {
+    const a = t * Math.PI * 2;
+    const x = Math.cos(a) * 0.95;
+    const y = Math.sin(a) * 0.38 + Math.abs(Math.cos(a)) * 0.18;
+    return [x, y];
+  });
+}
+
+export function knotPoints(count) {
+  return outline(count, (t) => {
+    const a = t * Math.PI * 4;
+    const r = 0.28 + 0.42 * Math.abs(Math.sin(a * 0.5));
+    return [Math.cos(a) * r, Math.sin(a * 0.5) * 0.85];
+  });
+}
+
+export function sunPoints(count) {
+  return outline(count, (t, i) => {
+    const a = t * Math.PI * 2;
+    const ray = i % 2 === 0;
+    const r = ray ? 1 : 0.58;
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  });
+}
+
+export function flowerPoints(count) {
+  return outline(count, (t) => {
+    const a = t * Math.PI * 2;
+    const r = 0.38 + 0.42 * Math.abs(Math.sin(3 * a));
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  });
+}
+
+export function doubleHeartPoints(count) {
+  const pts = [];
+  for (let i = 0; i < count; i += 1) {
+    const t = (i / count) * Math.PI * 2;
+    const x = 16 * Math.sin(t) ** 3;
+    const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+    const scale = i < count / 2 ? 1 : 0.55;
+    const ox = i < count / 2 ? -0.18 : 0.28;
+    pts.push([x / 17 * scale + ox, y / 17 * scale]);
+  }
+  return pts;
+}
+
+export function crossPoints(count) {
+  const pts = [];
+  for (let i = 0; i < count; i += 1) {
+    const t = i / count;
+    if (t < 0.5) pts.push([(t / 0.5 - 0.5) * 1.8, 0]);
+    else pts.push([0, ((t - 0.5) / 0.5 - 0.5) * 1.8]);
+  }
+  return pts;
+}

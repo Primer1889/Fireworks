@@ -29,17 +29,21 @@ renderer.setClearColor(0x05070d, 1);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 800);
-camera.position.set(0, 5.2, 132);
-camera.lookAt(0, 52, -36);
+camera.position.set(0, 5.2, 128);
+
+function syncCamera() {
+  camera.lookAt(0, 70, -36);
+}
 
 const world = createWorld(scene);
 const audio = new FireworkAudio();
 const engine = new FireworkEngine({ scene, camera, audio, world });
 engine.setPixelRatio(renderer.getPixelRatio());
+syncCamera();
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.22, 0.18, 0.62);
+const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.18, 0.16, 0.7);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
@@ -60,10 +64,7 @@ const pointer = new THREE.Vector2();
 const skyPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 50);
 
 function skyHalfWidth() {
-  const dist = 184;
-  const vFov = THREE.MathUtils.degToRad(camera.fov);
-  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-  return Math.tan(hFov / 2) * dist * 0.78;
+  return engine.halfWidth();
 }
 
 function fire(spec, x, z) {
@@ -117,21 +118,25 @@ window.addEventListener('resize', () => {
   composer.setSize(window.innerWidth, window.innerHeight);
   bloom.setSize(window.innerWidth, window.innerHeight);
   engine.setPixelRatio(renderer.getPixelRatio());
+  syncCamera();
 });
+
+let lastFrameAt = performance.now();
 
 function frame(now) {
   const dt = Math.min(0.033, (now - last) / 1000);
   last = now;
+  lastFrameAt = now;
   if (started) {
     nextAuto -= dt;
     if (nextAuto <= 0) {
       const z = -52 + (Math.random() - 0.5) * 10;
       const span = skyHalfWidth();
       fire(randomFirework(), (Math.random() - 0.5) * span * 2, z);
-      if (Math.random() < 0.55) {
+      if (Math.random() < 0.7) {
         fire(randomFirework(), (Math.random() - 0.5) * span * 2, z + (Math.random() - 0.5) * 6);
       }
-      nextAuto = 0.55 + Math.random() * 0.75;
+      nextAuto = 0.46 + Math.random() * 0.34;
     }
   }
   engine.update(dt);
@@ -141,3 +146,6 @@ function frame(now) {
 }
 
 requestAnimationFrame(frame);
+setInterval(() => {
+  if (performance.now() - lastFrameAt > 90) frame(performance.now());
+}, 32);
