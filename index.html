@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>跨年烟花</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+
+    <div id="gate" class="gate">
+      <button id="enterBtn" type="button">点击观看</button>
+    </div>
+
+    <div id="hud" class="hud hidden">
+      <button id="catalogBtn" type="button">烟花谱</button>
+      <button id="muteBtn" type="button">声音</button>
+    </div>
+
+    <aside id="catalog" class="catalog hidden">
+      <div class="catalog-head">
+        <h2>烟花谱</h2>
+        <button id="closeCatalog" type="button">关闭</button>
+      </div>
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

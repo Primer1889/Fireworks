@@ -1,0 +1,25 @@
+{
+  "name": "fireworks",
+  "version": "1.0.0",
+  "description": "跨年夜烟花 — Mac 平台写实烟花秀",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite --host --open",
+    "build": "vite build",
+    "preview": "vite preview --open"
+  },
+  "keywords": [
+    "fireworks",
+    "mac",
+    "three.js"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}
